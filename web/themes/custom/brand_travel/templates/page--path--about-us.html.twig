@@ -1,0 +1,16 @@
+{% extends '@belgrade/page/page.html.twig' %}
+
+{% block main %}
+  <main id="main-content" class="main-container {{ main_container }} travel-info">
+    <div class="travel-info__layout">
+      <div class="travel-info__panel">
+        {{ page.content }}
+        <a class="btn btn-primary" href="{{ path('brand_tours.catalog') }}">{{ 'Browse tours'|t }}</a>
+      </div>
+      <figure class="travel-info__photo">
+        <img src="{{ base_path ~ directory }}/images/kochi.webp" width="1024" height="795" alt="{{ 'Fishing nets at sunset in Fort Kochi'|t }}">
+        <figcaption>{{ 'Fort Kochi, Kerala'|t }}</figcaption>
+      </figure>
+    </div>
+  </main>
+{% endblock %}

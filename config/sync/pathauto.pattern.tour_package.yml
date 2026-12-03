@@ -1,0 +1,24 @@
+uuid: 3416b4b8-1fdd-4b3c-99e6-c7c0e017195b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.tour_package
+  module:
+    - commerce_product
+id: tour_package
+label: 'Tour package'
+type: 'canonical_entities:commerce_product'
+pattern: '/tours/[commerce_product:title]'
+selection_criteria:
+  57553389-5548-481f-9bc1-54b5aa72952a:
+    id: 'entity_bundle:commerce_product'
+    negate: false
+    context_mapping:
+      commerce_product: commerce_product
+    bundles:
+      tour_package: tour_package
+    uuid: 57553389-5548-481f-9bc1-54b5aa72952a
+selection_logic: and
+weight: -5
+relationships: {  }

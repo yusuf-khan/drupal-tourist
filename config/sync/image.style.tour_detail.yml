@@ -1,0 +1,15 @@
+uuid: 2f513fb2-254a-42a7-9c7d-0aac545c63be
+langcode: en
+status: true
+dependencies: {  }
+name: tour_detail
+label: 'Tour detail (1280px wide)'
+effects:
+  2069a355-9347-42dc-83a6-adc883a4aaaf:
+    uuid: 2069a355-9347-42dc-83a6-adc883a4aaaf
+    id: image_scale
+    weight: 0
+    data:
+      width: 1280
+      height: null
+      upscale: false

@@ -1,0 +1,69 @@
+uuid: aa632f96-d231-4aa3-aa00-79c1703d721c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.itinerary_day.field_itinerary_day
+    - field.field.paragraph.itinerary_day.field_itinerary_description
+    - field.field.paragraph.itinerary_day.field_itinerary_image
+    - field.field.paragraph.itinerary_day.field_itinerary_meals
+    - field.field.paragraph.itinerary_day.field_itinerary_stay
+    - field.field.paragraph.itinerary_day.field_itinerary_title
+    - paragraphs.paragraphs_type.itinerary_day
+  module:
+    - media_library
+    - text
+id: paragraph.itinerary_day.default
+targetEntityType: paragraph
+bundle: itinerary_day
+mode: default
+content:
+  field_itinerary_day:
+    type: number
+    weight: 0
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_itinerary_description:
+    type: text_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_itinerary_image:
+    type: media_library_widget
+    weight: 3
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_itinerary_meals:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_itinerary_stay:
+    type: string_textfield
+    weight: 5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_itinerary_title:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,10 @@
+uuid: 1bee59ae-4ae3-48d2-aa89-56cd99af6236
+langcode: en
+status: true
+dependencies: {  }
+id: tour_departure
+label: 'Tour departure'
+traits: {  }
+locked: false
+orderItemType: tour_booking
+generateTitle: false

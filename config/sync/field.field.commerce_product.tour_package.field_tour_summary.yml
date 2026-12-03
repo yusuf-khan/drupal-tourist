@@ -1,0 +1,19 @@
+uuid: 371b711e-5d28-42f6-9f35-b38eb5b6ff59
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.tour_package
+    - field.storage.commerce_product.field_tour_summary
+id: commerce_product.tour_package.field_tour_summary
+field_name: field_tour_summary
+entity_type: commerce_product
+bundle: tour_package
+label: 'Short summary'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

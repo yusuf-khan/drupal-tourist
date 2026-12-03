@@ -1,0 +1,20 @@
+uuid: 0e1e2c1e-5e5b-45e0-b783-898b2a1583a6
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product.field_tour_days
+field_name: field_tour_days
+entity_type: commerce_product
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

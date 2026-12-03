@@ -1,0 +1,14 @@
+uuid: 42d1fd6e-929b-4056-9ecb-ab6841a1e487
+langcode: en
+status: true
+dependencies:
+  module:
+    - search_api_db
+id: tour_database
+name: 'Tour database'
+description: ''
+backend: search_api_db
+backend_config:
+  database: 'default:default'
+  min_chars: 2
+  matching: words

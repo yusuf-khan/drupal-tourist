@@ -1,0 +1,38 @@
+uuid: 64912681-fbd5-4c57-bd2a-555493964de2
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.tour_home
+  module:
+    - brand_tours
+    - layout_builder
+    - layout_discovery
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: true
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+        components:
+          f4dd346e-1748-4b3e-b88d-a7e43e79e967:
+            uuid: f4dd346e-1748-4b3e-b88d-a7e43e79e967
+            region: content
+            configuration:
+              id: tour_home
+              label: 'Tour storefront homepage'
+              label_display: ''
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+id: node.tour_home.default
+targetEntityType: node
+bundle: tour_home
+mode: default
+content: {  }
+hidden:
+  links: true
+  search_api_excerpt: true

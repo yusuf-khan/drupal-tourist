@@ -1,0 +1,25 @@
+uuid: 957b2179-ab3d-4248-80f6-f507103ac828
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - brand_travel
+_core:
+  default_config_hash: z46aFj7i7rALpdO3PRsi7pJCmgKxL0CUpq53JzXj9qs
+id: brand_travel_branding
+theme: brand_travel
+region: header
+weight: -9
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: false
+  use_site_name: true
+  use_site_slogan: false
+visibility: {  }

@@ -1,0 +1,27 @@
+uuid: 6f0c1f4f-a03f-47d6-bb84-32ef59e6e3ad
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.social
+  module:
+    - system
+  theme:
+    - brand_travel
+_core:
+  default_config_hash: K-1ayI8DqKOdAUEDV38kUkMI0my_RWWBWwm80zMrNjI
+id: brand_travel_social
+theme: brand_travel
+region: footer
+weight: -4
+provider: null
+plugin: 'system_menu_block:social'
+settings:
+  id: 'system_menu_block:social'
+  label: "Let's get social"
+  label_display: visible
+  provider: system
+  level: 1
+  depth: null
+  expand_all_items: false
+visibility: {  }

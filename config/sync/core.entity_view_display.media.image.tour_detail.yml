@@ -1,0 +1,58 @@
+uuid: df06f45b-a6a8-4932-84b0-7869235c2a7c
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.tour_detail
+    - field.field.media.image.field_media_image
+    - image.style.tour_detail
+    - media.type.image
+  module:
+    - image
+    - user
+id: media.image.tour_detail
+targetEntityType: media
+bundle: image
+mode: tour_detail
+content:
+  created:
+    type: timestamp
+    label: hidden
+    settings:
+      date_format: medium
+      custom_date_format: ''
+      timezone: ''
+      tooltip:
+        date_format: long
+        custom_date_format: ''
+      time_diff:
+        enabled: false
+        future_format: '@interval hence'
+        past_format: '@interval ago'
+        granularity: 2
+        refresh: 60
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_media_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: tour_detail
+      image_loading:
+        attribute: eager
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  uid:
+    type: author
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  name: true
+  search_api_excerpt: true
+  thumbnail: true

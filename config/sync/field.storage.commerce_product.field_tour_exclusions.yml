@@ -1,0 +1,19 @@
+uuid: 460f0087-4215-42c6-9b50-376cfb2551d9
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - text
+id: commerce_product.field_tour_exclusions
+field_name: field_tour_exclusions
+entity_type: commerce_product
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

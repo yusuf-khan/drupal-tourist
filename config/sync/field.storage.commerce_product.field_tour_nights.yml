@@ -1,0 +1,20 @@
+uuid: 20c43b42-02cf-48ca-b3e2-271d2e5bd153
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product.field_tour_nights
+field_name: field_tour_nights
+entity_type: commerce_product
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

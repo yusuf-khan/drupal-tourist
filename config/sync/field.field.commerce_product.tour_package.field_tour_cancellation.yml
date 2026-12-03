@@ -1,0 +1,22 @@
+uuid: 7cb5483c-3556-4a6f-923f-2c60efb02b33
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.tour_package
+    - field.storage.commerce_product.field_tour_cancellation
+  module:
+    - text
+id: commerce_product.tour_package.field_tour_cancellation
+field_name: field_tour_cancellation
+entity_type: commerce_product
+bundle: tour_package
+label: 'Cancellation policy'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

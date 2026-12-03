@@ -1,0 +1,26 @@
+uuid: 108a87da-155c-4b06-9903-b003fb6e7180
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - brand_travel
+_core:
+  default_config_hash: 4sQo3UuHbrbLZzZUf13YP_N6Fij0jcdoy89cFXkpJCU
+id: brand_travel_page_title
+theme: brand_travel
+region: content
+weight: -10
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: '<front>'

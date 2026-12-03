@@ -1,0 +1,30 @@
+uuid: 8f032a3a-5c27-4d05-a606-a2c0039928b2
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_cart
+    - system
+  theme:
+    - belgrade
+_core:
+  default_config_hash: PwsfSEm0cErm7FtmfF-BmjklpBemB2ID0k69y09XDms
+id: belgrade_shopping_cart
+theme: belgrade
+region: top_bar
+weight: -10
+provider: null
+plugin: commerce_cart
+settings:
+  id: commerce_cart
+  label: 'Shopping Cart'
+  label_display: '0'
+  provider: commerce_cart
+  dropdown: true
+  show_if_empty: true
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    context_mapping: {  }
+    pages: /cart

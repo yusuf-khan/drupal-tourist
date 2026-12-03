@@ -1,0 +1,27 @@
+uuid: 4c2329f2-7cac-418f-9383-db521f4897bf
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.social
+  module:
+    - system
+  theme:
+    - brand_travel
+_core:
+  default_config_hash: C8bviYsWTCUaEYB6A-gf_UwyUorvmYmNdNSR6phVeDI
+id: brand_travel_social_navigation
+theme: brand_travel
+region: navigation
+weight: 0
+provider: null
+plugin: 'system_menu_block:social'
+settings:
+  id: 'system_menu_block:social'
+  label: Social
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: null
+  expand_all_items: false
+visibility: {  }

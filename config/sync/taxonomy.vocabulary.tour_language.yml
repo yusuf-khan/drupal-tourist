@@ -1,0 +1,9 @@
+uuid: 59cb2094-d0a7-4728-8ddb-52c5c4d543b0
+langcode: en
+status: true
+dependencies: {  }
+name: 'Tour languages'
+vid: tour_language
+description: null
+weight: 0
+new_revision: false

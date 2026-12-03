@@ -1,0 +1,13 @@
+brand_tours.catalog:
+  title: 'Browse tours'
+  route_name: brand_tours.catalog
+  menu_name: main
+  weight: 0
+
+brand_tours.contact:
+  title: 'Contact us'
+  route_name: entity.webform.canonical
+  route_parameters:
+    webform: tour_enquiry
+  menu_name: main
+  weight: 2

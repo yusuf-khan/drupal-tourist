@@ -1,0 +1,24 @@
+uuid: 4b65fc36-3c59-4263-b127-f0c4f68526bc
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.tour_package
+    - field.storage.commerce_product.field_tour_destination
+    - taxonomy.vocabulary.tour_destination
+id: commerce_product.tour_package.field_tour_destination
+field_name: field_tour_destination
+entity_type: commerce_product
+bundle: tour_package
+label: Destination
+description: 'Select the most specific destination available.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      tour_destination: tour_destination
+field_type: entity_reference

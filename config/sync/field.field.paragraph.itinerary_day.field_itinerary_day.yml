@@ -1,0 +1,23 @@
+uuid: 11091927-8290-40e1-92eb-78952f3be3f7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_itinerary_day
+    - paragraphs.paragraphs_type.itinerary_day
+id: paragraph.itinerary_day.field_itinerary_day
+field_name: field_itinerary_day
+entity_type: paragraph
+bundle: itinerary_day
+label: 'Day number'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 1
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

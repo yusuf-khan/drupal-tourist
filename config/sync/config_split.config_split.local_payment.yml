@@ -1,0 +1,18 @@
+uuid: 6bb6cdd2-0707-4aea-adf0-69b6239d68f5
+langcode: en
+status: false
+dependencies: {  }
+id: local_payment
+label: 'Local example payment'
+description: ''
+weight: 0
+stackable: false
+no_patching: false
+storage: folder
+folder: ../config/splits/local_payment
+module:
+  commerce_payment_example: 0
+theme: {  }
+complete_list:
+  - commerce_payment.commerce_payment_gateway.example_credit_card
+partial_list: {  }

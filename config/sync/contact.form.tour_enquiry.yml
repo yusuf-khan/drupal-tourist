@@ -1,0 +1,12 @@
+uuid: 607a6dd5-5e30-4919-adca-91a46b4c53c8
+langcode: en
+status: true
+dependencies: {  }
+id: tour_enquiry
+label: 'Contact us'
+recipients:
+  - admin@example.test
+reply: ''
+weight: 0
+message: 'Thank you. Your message has been sent.'
+redirect: ''

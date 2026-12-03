@@ -1,0 +1,22 @@
+name: Brand Travel
+type: theme
+description: Storefront theme for the tourism site.
+core_version_requirement: ^11
+base theme: belgrade
+
+regions:
+  navigation: Navigation
+  top_bar: Top bar
+  header: Header
+  highlighted: Highlighted
+  help: Help
+  content: Content
+  sidebar_first: Primary
+  sidebar_second: Secondary
+  footer: Footer
+  page_top: Page top
+  page_bottom: Page bottom
+  hidden: HIDDEN
+
+libraries:
+  - brand_travel/storefront

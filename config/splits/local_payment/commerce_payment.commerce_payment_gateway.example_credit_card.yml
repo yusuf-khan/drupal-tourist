@@ -1,0 +1,19 @@
+uuid: 5c85c3e1-82c7-4676-92e8-0798736ff2da
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_payment_example
+id: example_credit_card
+label: 'Example credit card (test)'
+weight: null
+plugin: example_onsite
+configuration:
+  display_label: 'Example credit card (test)'
+  mode: test
+  payment_method_types:
+    - credit_card
+  collect_billing_information: true
+  api_key: '1234567890'
+conditions: {  }
+conditionOperator: AND

@@ -1,0 +1,19 @@
+uuid: 514af877-db6e-4b23-817b-228a0439bafa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_itinerary_title
+    - paragraphs.paragraphs_type.itinerary_day
+id: paragraph.itinerary_day.field_itinerary_title
+field_name: field_itinerary_title
+entity_type: paragraph
+bundle: itinerary_day
+label: 'Day title'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,19 @@
+uuid: 6e9d6a63-91aa-4438-b9c9-3aaa0a8e6042
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - text
+id: paragraph.field_itinerary_description
+field_name: field_itinerary_description
+entity_type: paragraph
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

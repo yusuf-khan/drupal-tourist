@@ -1,0 +1,27 @@
+uuid: b6cae887-9460-449e-8d27-691ac0a12d22
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.footer
+  module:
+    - system
+  theme:
+    - brand_travel
+_core:
+  default_config_hash: 7UEsi-3gSva1uMaIeURcZVRO7vcElVST5B0qseH85sQ
+id: brand_travel_footer
+theme: brand_travel
+region: footer
+weight: -5
+provider: null
+plugin: 'system_menu_block:footer'
+settings:
+  id: 'system_menu_block:footer'
+  label: 'Footer menu'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: null
+  expand_all_items: false
+visibility: {  }

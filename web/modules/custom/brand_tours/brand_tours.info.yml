@@ -1,0 +1,10 @@
+name: Brand Tours
+type: module
+description: Tour storefront blocks and catalog.
+core_version_requirement: ^11
+dependencies:
+  - commerce:commerce_product
+  - webform:webform
+  - drupal:layout_builder
+  - search_api:search_api
+  - search_api:search_api_db

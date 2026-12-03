@@ -1,0 +1,21 @@
+uuid: 7de841e2-7699-4af6-aca9-a5eb254d20c5
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.tour_departure
+    - field.storage.commerce_product_variation.field_departure_date
+  module:
+    - datetime
+id: commerce_product_variation.tour_departure.field_departure_date
+field_name: field_departure_date
+entity_type: commerce_product_variation
+bundle: tour_departure
+label: 'Travel date'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

@@ -1,0 +1,50 @@
+<article{{ attributes.addClass('travel-tour') }}>
+  <div class="travel-tour__grid">
+    <div class="travel-tour__content">
+      {% if product.field_tour_gallery.0 is defined %}
+        <div class="travel-tour__gallery" aria-label="{{ 'Tour gallery'|t }}">{{ product.field_tour_gallery }}
+          <dialog class="travel-lightbox" aria-label="{{ 'Tour photo'|t }}">
+            <form method="dialog"><button class="btn btn-light" type="submit">{{ 'Close photo'|t }}</button></form>
+            <img alt="">
+          </dialog>
+        </div>
+      {% endif %}
+      <div class="travel-tour__facts">{{ product.field_tour_destination }}{{ product.field_tour_days }}{{ product.field_tour_nights }}{{ product.field_tour_difficulty }}{{ product.field_tour_languages }}</div>
+      {% if tour_has_price %}<p class="travel-tour__jump"><a href="#tour-booking-title">{{ 'Jump to departures'|t }}</a></p>{% endif %}
+      <div class="travel-tour__summary">{{ product.field_tour_summary }}</div>
+      <section aria-label="{{ 'About this tour'|t }}">{{ product.field_tour_description }}</section>
+      {% if product.field_tour_itinerary.0 is defined %}
+        <section class="travel-section" aria-labelledby="tour-itinerary-title">
+          <h2 id="tour-itinerary-title">{{ 'Itinerary'|t }}</h2>
+          {{ product.field_tour_itinerary }}
+        </section>
+      {% endif %}
+      <div class="travel-tour__details">
+        {{ product.field_tour_inclusions }}{{ product.field_tour_exclusions }}{{ product.field_tour_what_to_carry }}
+        {{ product.field_tour_pickup }}
+        {% if tour_map %}<p><a href="{{ tour_map }}">{{ 'View pickup location on the map'|t }}</a></p>{% endif %}
+        {{ product.field_tour_age_restrictions }}{{ product.field_tour_cancellation }}
+      </div>
+    </div>
+    <aside aria-labelledby="tour-booking-title" class="travel-booking">
+      {% if tour_has_price %}
+        <h2 id="tour-booking-title">{{ 'Choose a departure'|t }}</h2>
+        <p class="travel-card__price">{{ 'From'|t }} <strong>{{ tour_price }}</strong> {{ 'per traveler'|t }}</p>
+      {% else %}
+        <h2 id="tour-booking-title">{{ 'No departures available'|t }}</h2>
+        {{ tour_price }}
+        <p>{{ 'This tour has no dates available to book.'|t }}</p>
+        <a href="{{ path('brand_tours.catalog') }}">{{ 'Browse other tours'|t }}</a>
+      {% endif %}
+      {{ product.variations }}
+    </aside>
+  </div>
+  {% if tour_has_related %}
+    <section class="travel-section" aria-labelledby="tour-related-title">
+      <h2 id="tour-related-title">{{ 'More tours in this destination'|t }}</h2>
+      <div class="travel-cards">{{ tour_related }}</div>
+    </section>
+  {% else %}
+    {{ tour_related }}
+  {% endif %}
+</article>

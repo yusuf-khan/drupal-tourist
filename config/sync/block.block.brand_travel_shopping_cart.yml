@@ -1,0 +1,30 @@
+uuid: 24904472-4932-4c5d-aa7a-a84dd6d4327d
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_cart
+    - system
+  theme:
+    - brand_travel
+_core:
+  default_config_hash: PwsfSEm0cErm7FtmfF-BmjklpBemB2ID0k69y09XDms
+id: brand_travel_shopping_cart
+theme: brand_travel
+region: top_bar
+weight: -10
+provider: null
+plugin: commerce_cart
+settings:
+  id: commerce_cart
+  label: 'Shopping Cart'
+  label_display: '0'
+  provider: commerce_cart
+  dropdown: true
+  show_if_empty: true
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    context_mapping: {  }
+    pages: /cart

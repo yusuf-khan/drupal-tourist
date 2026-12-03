@@ -1,0 +1,4 @@
+<details{{ attributes.addClass('travel-itinerary') }}>
+  <summary>{{ 'Day @number'|t({'@number': paragraph.field_itinerary_day.value}) }} <strong>{{ paragraph.field_itinerary_title.value }}</strong></summary>
+  <div class="travel-itinerary__body">{{ content|without('field_itinerary_day', 'field_itinerary_title') }}</div>
+</details>

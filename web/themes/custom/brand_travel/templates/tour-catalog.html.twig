@@ -1,0 +1,42 @@
+<div class="travel-catalog">
+  <form class="travel-filters travel-filters--catalog" method="get" action="{{ path('brand_tours.catalog') }}">
+    <label>{{ 'Search tours'|t }}<input class="form-control" name="q" type="search" value="{{ filters.q }}" placeholder="{{ 'Tour name or activity'|t }}"></label>
+    {% set labels = {'destination': 'Destination'|t, 'category': 'Category'|t, 'language': 'Language'|t} %}
+    {% for key, values in options %}
+      <label>{{ labels[key] }}
+        <select class="form-select" name="{{ key }}">
+          <option value="">{{ 'Any'|t }}</option>
+          {% for id, label in values %}<option value="{{ id }}"{% if filters[key] == id %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </label>
+    {% endfor %}
+    <label>{{ 'Travel date'|t }}<input class="form-control" type="date" name="date" value="{{ filters.date }}"></label>
+    <label>{{ 'Travelers'|t }}<input class="form-control" type="number" min="1" max="100" name="travelers" value="{{ filters.travelers ?: '' }}"></label>
+    <label>{{ 'Maximum days'|t }}<input class="form-control" type="number" min="1" max="30" name="days" value="{{ filters.days ?: '' }}"></label>
+    <label>{{ 'Sort by'|t }}
+      <select class="form-select" name="sort">
+        <option value="">{{ 'Recommended'|t }}</option>
+        <option value="title"{% if filters.sort == 'title' %} selected{% endif %}>{{ 'Tour name'|t }}</option>
+        <option value="duration"{% if filters.sort == 'duration' %} selected{% endif %}>{{ 'Shortest first'|t }}</option>
+      </select>
+    </label>
+    <label>{{ 'View'|t }}
+      <select class="form-select" name="layout">
+        <option value="grid">{{ 'Grid'|t }}</option>
+        <option value="list"{% if filters.layout == 'list' %} selected{% endif %}>{{ 'List'|t }}</option>
+      </select>
+    </label>
+    <div class="travel-filters__actions">
+      <button class="btn btn-primary" type="submit">{{ 'Apply filters'|t }}</button>
+      <a href="{{ path('brand_tours.catalog') }}">{{ 'Clear'|t }}</a>
+    </div>
+  </form>
+
+  {% if total %}
+    <p class="travel-result-count" aria-live="polite">{% trans %}1 tour{% plural total %}{{ total }} tours{% endtrans %}</p>
+    <div class="travel-cards{% if filters.layout == 'list' %} travel-cards--list{% endif %}">{{ tours }}</div>
+    {{ pager }}
+  {% else %}
+    <p class="travel-empty">{{ 'No tours match your filters. Try a different destination or travel date.'|t }}</p>
+  {% endif %}
+</div>

@@ -1,0 +1,11 @@
+uuid: 2fc384fe-694b-4579-9bfa-60df1ba06699
+langcode: en
+status: true
+dependencies: {  }
+name: 'Tour homepage'
+type: tour_home
+description: 'Layout Builder landing page for tours.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

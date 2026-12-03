@@ -1,0 +1,23 @@
+uuid: 26fb93b5-acb2-4079-ab53-b8e783833eb1
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.tour_package
+    - field.storage.commerce_product.field_tour_group_min
+id: commerce_product.tour_package.field_tour_group_min
+field_name: field_tour_group_min
+entity_type: commerce_product
+bundle: tour_package
+label: 'Minimum group size'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 1
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

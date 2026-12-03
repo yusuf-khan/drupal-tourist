@@ -1,0 +1,20 @@
+uuid: eb371460-edc9-412c-b653-e5b58e97344c
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product.field_tour_group_min
+field_name: field_tour_group_min
+entity_type: commerce_product
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

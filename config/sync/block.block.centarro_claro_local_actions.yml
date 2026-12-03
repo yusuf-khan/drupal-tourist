@@ -1,0 +1,20 @@
+uuid: 80cfa90f-2020-4c2f-8cba-78578ac3aa4d
+langcode: en
+status: true
+dependencies:
+  theme:
+    - centarro_claro
+_core:
+  default_config_hash: MU6CIFtyelNAF9DEmjrZZCTiqCPAfhvczjGaB6qrjxA
+id: centarro_claro_local_actions
+theme: centarro_claro
+region: content
+weight: -10
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

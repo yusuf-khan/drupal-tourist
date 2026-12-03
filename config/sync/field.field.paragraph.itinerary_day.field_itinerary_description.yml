@@ -1,0 +1,22 @@
+uuid: 1b4b85a9-7e23-4ff0-afe5-14aa35b161f5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_itinerary_description
+    - paragraphs.paragraphs_type.itinerary_day
+  module:
+    - text
+id: paragraph.itinerary_day.field_itinerary_description
+field_name: field_itinerary_description
+entity_type: paragraph
+bundle: itinerary_day
+label: 'Day description'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

@@ -1,0 +1,23 @@
+uuid: 74845fd5-47d2-4736-afcf-4de0be64724a
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.tour_package
+    - field.storage.commerce_product.field_tour_latitude
+id: commerce_product.tour_package.field_tour_latitude
+field_name: field_tour_latitude
+entity_type: commerce_product
+bundle: tour_package
+label: 'Pickup latitude'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: -90.0
+  max: 90.0
+  prefix: ''
+  suffix: ''
+field_type: decimal

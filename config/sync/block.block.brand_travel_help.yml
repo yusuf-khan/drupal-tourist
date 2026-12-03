@@ -1,0 +1,22 @@
+uuid: 4c8e72c9-26a3-481c-998b-33f676e00313
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - brand_travel
+_core:
+  default_config_hash: gKtOcSQTQki2pujw1HB5crJu7WlQmuPbl9cMqPDeWtA
+id: brand_travel_help
+theme: brand_travel
+region: content
+weight: -8
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

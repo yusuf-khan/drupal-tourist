@@ -1,0 +1,11 @@
+uuid: e35c0d3c-d0e6-4351-9bec-d81524511003
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.tour_detail
+label: 'Tour detail photo'
+description: null
+targetEntityType: media
+cache: true

@@ -1,0 +1,136 @@
+uuid: 48a7ba69-ebc8-4640-92c0-4578f2282d8c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.commerce_product.field_tour_category
+    - field.storage.commerce_product.field_tour_days
+    - field.storage.commerce_product.field_tour_destination
+    - field.storage.commerce_product.field_tour_group_max
+    - field.storage.commerce_product.field_tour_languages
+    - field.storage.commerce_product.field_tour_summary
+    - field.storage.commerce_product_variation.field_departure_date
+    - search_api.server.tour_database
+  module:
+    - commerce_product
+id: tours
+name: Tours
+description: null
+read_only: false
+field_settings:
+  category:
+    label: Category
+    datasource_id: 'entity:commerce_product'
+    property_path: field_tour_category
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product.field_tour_category
+  created:
+    label: Created
+    datasource_id: 'entity:commerce_product'
+    property_path: created
+    type: date
+    dependencies:
+      module:
+        - commerce_product
+  date:
+    label: Date
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:field_departure_date:value'
+    type: string
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.field_departure_date
+      module:
+        - commerce_product
+  destination:
+    label: Destination
+    datasource_id: 'entity:commerce_product'
+    property_path: field_tour_destination
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product.field_tour_destination
+  duration:
+    label: Duration
+    datasource_id: 'entity:commerce_product'
+    property_path: field_tour_days
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product.field_tour_days
+  group_max:
+    label: 'Group max'
+    datasource_id: 'entity:commerce_product'
+    property_path: field_tour_group_max
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product.field_tour_group_max
+  language:
+    label: Language
+    datasource_id: 'entity:commerce_product'
+    property_path: field_tour_languages
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product.field_tour_languages
+  published:
+    label: Published
+    datasource_id: 'entity:commerce_product'
+    property_path: status
+    type: boolean
+    dependencies:
+      module:
+        - commerce_product
+  summary:
+    label: Summary
+    datasource_id: 'entity:commerce_product'
+    property_path: field_tour_summary
+    type: text
+    dependencies:
+      config:
+        - field.storage.commerce_product.field_tour_summary
+  title:
+    label: Title
+    datasource_id: 'entity:commerce_product'
+    property_path: title
+    type: text
+    boost: 5.0
+    dependencies:
+      module:
+        - commerce_product
+  title_sort:
+    label: 'Title sort'
+    datasource_id: 'entity:commerce_product'
+    property_path: title
+    type: string
+    dependencies:
+      module:
+        - commerce_product
+datasource_settings:
+  'entity:commerce_product':
+    bundles:
+      default: false
+      selected:
+        - tour_package
+    languages:
+      default: true
+      selected: {  }
+processor_settings:
+  add_url: {  }
+  aggregated_field: {  }
+  custom_value: {  }
+  entity_type: {  }
+  language_with_fallback: {  }
+  rendered_item: {  }
+tracker_settings:
+  default:
+    indexing_order: fifo
+options:
+  cron_limit: 50
+  delete_on_fail: true
+  index_directly: true
+  track_changes_in_references: true
+server: tour_database

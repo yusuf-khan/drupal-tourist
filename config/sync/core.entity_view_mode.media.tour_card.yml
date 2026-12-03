@@ -1,0 +1,11 @@
+uuid: b3f403b4-9d6b-42c8-8fc3-df828197757a
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.tour_card
+label: 'Tour card image'
+description: null
+targetEntityType: media
+cache: true

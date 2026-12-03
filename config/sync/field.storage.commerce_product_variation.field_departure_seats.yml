@@ -1,0 +1,20 @@
+uuid: 3b0a240c-331d-417e-83b1-e1508d233099
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product_variation.field_departure_seats
+field_name: field_departure_seats
+entity_type: commerce_product_variation
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,29 @@
+uuid: 981c97a9-54e6-4234-b390-16814edaa849
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - brand_travel
+_core:
+  default_config_hash: V0WE4EkhuxlV5ZBboHHlsoNhdn33pNBjTFfTTpBmG6c
+id: brand_travel_local_tasks
+theme: brand_travel
+region: content
+weight: -9
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Tabs
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    context_mapping: {  }
+    pages: "/user/*\r\n"

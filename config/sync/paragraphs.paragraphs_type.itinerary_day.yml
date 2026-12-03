@@ -1,0 +1,10 @@
+uuid: ce1e6498-b644-43ab-a7e2-b531b137a178
+langcode: en
+status: true
+dependencies: {  }
+id: itinerary_day
+label: 'Itinerary day'
+icon_uuid: null
+icon_default: null
+description: 'One day of a tour itinerary.'
+behavior_plugins: {  }

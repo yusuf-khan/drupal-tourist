@@ -1,0 +1,24 @@
+uuid: 4549555c-c05d-4182-813b-175a0d2eed57
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.tour_package
+    - field.storage.commerce_product.field_tour_category
+    - taxonomy.vocabulary.tour_category
+id: commerce_product.tour_package.field_tour_category
+field_name: field_tour_category
+entity_type: commerce_product
+bundle: tour_package
+label: Categories
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      tour_category: tour_category
+field_type: entity_reference

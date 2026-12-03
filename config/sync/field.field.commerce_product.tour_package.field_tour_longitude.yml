@@ -1,0 +1,23 @@
+uuid: 3a3c187b-5b3f-4dd5-a5ed-9aa8fe5655b7
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.tour_package
+    - field.storage.commerce_product.field_tour_longitude
+id: commerce_product.tour_package.field_tour_longitude
+field_name: field_tour_longitude
+entity_type: commerce_product
+bundle: tour_package
+label: 'Pickup longitude'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: -180.0
+  max: 180.0
+  prefix: ''
+  suffix: ''
+field_type: decimal

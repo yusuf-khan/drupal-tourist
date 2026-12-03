@@ -1,0 +1,15 @@
+_core:
+  default_config_hash: HlN7eAN2N4JIHsYv56V4E7sqC9bS609KwvGFjyD_mgk
+langcode: en
+uuid: dee09167-357f-4c11-b33b-53eb01141e97
+name: '[BRAND NAME]'
+mail: admin@example.test
+slogan: ''
+page:
+  403: ''
+  404: ''
+  front: /tour-home
+admin_compact_mode: false
+weight_select_max: 100
+default_langcode: en
+mail_notification: null

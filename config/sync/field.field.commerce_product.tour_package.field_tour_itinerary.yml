@@ -1,0 +1,26 @@
+uuid: 1db87c4c-ad02-4cc9-bdf6-aa40e5da4fe6
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.tour_package
+    - field.storage.commerce_product.field_tour_itinerary
+    - paragraphs.paragraphs_type.itinerary_day
+  module:
+    - entity_reference_revisions
+id: commerce_product.tour_package.field_tour_itinerary
+field_name: field_tour_itinerary
+entity_type: commerce_product
+bundle: tour_package
+label: Itinerary
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      itinerary_day: itinerary_day
+field_type: entity_reference_revisions

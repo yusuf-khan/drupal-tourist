@@ -1,0 +1,21 @@
+uuid: 86915461-7493-4efe-8526-e6f30f0916b7
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.tour_package
+    - field.storage.commerce_product.field_tour_difficulty
+  module:
+    - options
+id: commerce_product.tour_package.field_tour_difficulty
+field_name: field_tour_difficulty
+entity_type: commerce_product
+bundle: tour_package
+label: Difficulty
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

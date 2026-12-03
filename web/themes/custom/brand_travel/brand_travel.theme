@@ -1,0 +1,100 @@
+<?php
+
+/**
+ * @file
+ * Belgrade storefront overrides for tour entities.
+ */
+
+use Drupal\brand_tours\TourBrowse;
+use Drupal\Core\Cache\Cache;
+use Drupal\Core\Template\Attribute;
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function brand_travel_theme_suggestions_commerce_product_alter(array &$suggestions, array $variables): void {
+  $product = $variables['elements']['#commerce_product'];
+  if ($product->bundle() !== 'tour_package') {
+    return;
+  }
+  $mode = $variables['elements']['#view_mode'];
+  if ($mode === 'tour_card') {
+    $suggestions[] = 'commerce_product__tour_package__tour_card';
+  }
+  elseif (in_array($mode, ['default', 'full'], TRUE)) {
+    $suggestions[] = 'commerce_product__tour_package__detail';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function brand_travel_preprocess_commerce_product(array &$variables): void {
+  $product = $variables['elements']['#commerce_product'];
+  if ($product->bundle() !== 'tour_package') {
+    return;
+  }
+
+  $mode = $variables['elements']['#view_mode'];
+  if (!in_array($mode, ['tour_card', 'full', 'default'], TRUE)) {
+    return;
+  }
+
+  $lowest = NULL;
+  $tags = $product->getCacheTags();
+  foreach ($product->getVariations() as $variation) {
+    $tags = Cache::mergeTags($tags, $variation->getCacheTags());
+    $price = $variation->isPublished() ? $variation->getPrice() : NULL;
+    if ($price && (!$lowest || $price->lessThan($lowest))) {
+      $lowest = $price;
+    }
+  }
+  $variables['tour_price'] = [
+    '#plain_text' => $lowest ? \Drupal::service('commerce_price.currency_formatter')->format($lowest->getNumber(), $lowest->getCurrencyCode()) : '',
+    '#cache' => ['tags' => $tags, 'contexts' => ['languages:language_interface']],
+  ];
+  $variables['tour_has_price'] = $lowest !== NULL;
+  $variables['tour_days'] = (int) $product->get('field_tour_days')->value;
+  $variables['tour_nights'] = (int) $product->get('field_tour_nights')->value;
+  if ($mode === 'tour_card') {
+    return;
+  }
+
+  $variables['tour_map'] = NULL;
+  $latitude = $product->get('field_tour_latitude')->value;
+  $longitude = $product->get('field_tour_longitude')->value;
+  if ($latitude !== NULL && $longitude !== NULL) {
+    $variables['tour_map'] = "https://www.openstreetmap.org/?mlat=$latitude&mlon=$longitude#map=15/$latitude/$longitude";
+  }
+  $destination = $product->get('field_tour_destination')->target_id;
+  $storage = \Drupal::entityTypeManager()->getStorage('commerce_product');
+  $ids = $storage->getQuery()->accessCheck(TRUE)
+    ->condition('type', 'tour_package')
+    ->condition('status', 1)
+    ->condition('product_id', $product->id(), '<>')
+    ->condition('field_tour_destination', $destination)
+    ->sort('product_id')
+    ->range(0, 3)
+    ->execute();
+  $variables['tour_related'] = $ids ? TourBrowse::cards($storage->loadMultiple($ids)) : [];
+  $variables['tour_related']['#cache'] = TourBrowse::cache();
+  $variables['tour_has_related'] = !empty($ids);
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function brand_travel_preprocess_tour_home(array &$variables): void {
+  $variables['tour_image_path'] = base_path() . \Drupal::service('extension.list.theme')->getPath('brand_travel') . '/images/';
+  $variables['hero_attributes'] = new Attribute(['fetchpriority' => 'high', 'alt' => '', 'decoding' => 'async']);
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for page templates.
+ */
+function brand_travel_theme_suggestions_page_alter(array &$suggestions, array $variables): void {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if ($node instanceof \Drupal\node\NodeInterface && $node->bundle() === 'tour_home') {
+    $suggestions[] = 'page__tour_home';
+  }
+}

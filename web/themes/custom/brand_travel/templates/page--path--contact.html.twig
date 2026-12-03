@@ -1,0 +1,16 @@
+{% extends '@belgrade/page/page.html.twig' %}
+
+{% block main %}
+  <main id="main-content" class="main-container {{ main_container }} travel-info">
+    <div class="travel-info__layout travel-info__layout--contact">
+      <div class="travel-info__panel">
+        {{ page.content }}
+      </div>
+      <aside class="travel-info__aside" aria-labelledby="travel-contact-help">
+        <h2 id="travel-contact-help">{{ 'Planning a tour?'|t }}</h2>
+        <p>{{ 'Tell us which tour you have in mind, your preferred travel date, and how many people are coming. For an existing booking, include its order number.'|t }}</p>
+        <a href="{{ path('brand_tours.catalog') }}">{{ 'Browse tours'|t }}</a>
+      </aside>
+    </div>
+  </main>
+{% endblock %}

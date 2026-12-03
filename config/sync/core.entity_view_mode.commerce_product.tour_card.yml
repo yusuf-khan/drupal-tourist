@@ -1,0 +1,11 @@
+uuid: 4f53013a-b974-47a3-b2bb-59fb8f669d06
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product.tour_card
+label: 'Tour card'
+description: null
+targetEntityType: commerce_product
+cache: true

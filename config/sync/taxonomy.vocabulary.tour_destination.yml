@@ -1,0 +1,9 @@
+uuid: aaffea7c-73db-42a4-a3bf-37db01c6b344
+langcode: en
+status: true
+dependencies: {  }
+name: 'Tour destinations'
+vid: tour_destination
+description: null
+weight: 0
+new_revision: false

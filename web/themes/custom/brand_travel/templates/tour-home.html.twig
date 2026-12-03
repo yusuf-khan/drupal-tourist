@@ -1,0 +1,50 @@
+<div class="travel-home">
+  <section class="travel-hero" aria-labelledby="travel-hero-title">
+    <img src="{{ tour_image_path }}jaipur.webp"{{ hero_attributes }}>
+    <div class="travel-hero__content">
+      <h1 id="travel-hero-title">{{ 'Discover India, one tour at a time'|t }}</h1>
+      <p>{{ 'Explore city walks, coastal escapes and guided day trips.'|t }}</p>
+      <form class="travel-filters travel-filters--hero" method="get" action="{{ path('brand_tours.catalog') }}">
+        <label>{{ 'Destination'|t }}
+          <select name="destination" class="form-select">
+            <option value="">{{ 'Any destination'|t }}</option>
+            {% for destination in destinations %}<option value="{{ destination.id }}">{{ destination.name }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>{{ 'Travel date'|t }}<input class="form-control" type="date" name="date"></label>
+        <label>{{ 'Travelers'|t }}<input class="form-control" type="number" name="travelers" min="1" max="100" placeholder="2"></label>
+        <button class="btn btn-primary" type="submit">{{ 'Find tours'|t }}</button>
+      </form>
+    </div>
+  </section>
+  {% if destinations %}
+    <section id="destinations" class="travel-section" aria-labelledby="travel-destinations-title">
+      <h2 id="travel-destinations-title">{{ 'Explore destinations'|t }}</h2>
+      <div class="travel-destinations">
+        {% for destination in destinations %}
+          <a class="travel-destination" href="{{ destination.url }}">
+            {% if destination.image %}<img src="{{ tour_image_path }}{{ destination.image }}.webp" alt="" loading="lazy" decoding="async">{% endif %}
+            <span>{{ destination.name }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+  {% if tours %}
+    <section class="travel-section" aria-labelledby="travel-featured-title">
+      <div class="travel-section__heading">
+        <h2 id="travel-featured-title">{{ 'Featured tours'|t }}</h2>
+        <a href="{{ path('brand_tours.catalog') }}">{{ 'View all tours'|t }}</a>
+      </div>
+      <div class="travel-cards">{{ tours }}</div>
+    </section>
+  {% endif %}
+  {% if categories %}
+    <section class="travel-section" aria-labelledby="travel-category-title">
+      <h2 id="travel-category-title">{{ 'Find your kind of trip'|t }}</h2>
+      <div class="travel-categories">
+        {% for category in categories %}<a class="btn btn-outline-primary" href="{{ category.url }}">{{ category.name }}</a>{% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</div>

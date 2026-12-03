@@ -1,0 +1,7 @@
+uuid: b67afe03-f23b-4bb4-8eb9-e7886ba1952a
+langcode: en
+status: true
+dependencies: {  }
+id: ticket_type
+label: 'Ticket type'
+elementType: select

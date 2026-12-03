@@ -1,0 +1,10 @@
+uuid: aef5bc65-6e5f-4b06-80e7-2b7b2d869046
+langcode: en
+status: true
+dependencies: {  }
+id: tour_booking
+label: 'Tour booking'
+traits: {  }
+locked: false
+purchasableEntityType: commerce_product_variation
+orderType: default

@@ -1,0 +1,19 @@
+uuid: dbd7e8c9-bfa7-4d85-a636-bc049ff61ae0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_itinerary_stay
+    - paragraphs.paragraphs_type.itinerary_day
+id: paragraph.itinerary_day.field_itinerary_stay
+field_name: field_itinerary_stay
+entity_type: paragraph
+bundle: itinerary_day
+label: Accommodation
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

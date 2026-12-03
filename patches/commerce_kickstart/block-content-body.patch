@@ -1,0 +1,71 @@
+diff --git a/config/install/field.storage.block_content.body.yml b/config/install/field.storage.block_content.body.yml
+new file mode 100644
+--- /dev/null
++++ b/config/install/field.storage.block_content.body.yml
+@@ -0,0 +1,18 @@
++langcode: en
++status: true
++dependencies:
++  module:
++    - block_content
++    - text
++id: block_content.body
++field_name: body
++entity_type: block_content
++type: text_with_summary
++settings: {  }
++module: text
++locked: false
++cardinality: 1
++translatable: true
++indexes: {  }
++persist_with_no_fields: true
++custom_storage: false
+diff --git a/config/install/editor.editor.basic_html.yml b/config/install/editor.editor.basic_html.yml
+--- a/config/install/editor.editor.basic_html.yml
++++ b/config/install/editor.editor.basic_html.yml
+@@ -36,8 +36,11 @@
+     ckeditor5_imageResize:
+       allow_resize: true
+     ckeditor5_list:
+-      reversed: false
+-      startIndex: true
++      properties:
++        reversed: false
++        startIndex: true
++        styles: false
++      multiBlock: true
+     ckeditor5_sourceEditing:
+       allowed_tags:
+         - '<cite>'
+diff --git a/config/install/editor.editor.full_html.yml b/config/install/editor.editor.full_html.yml
+--- a/config/install/editor.editor.full_html.yml
++++ b/config/install/editor.editor.full_html.yml
+@@ -42,8 +42,11 @@
+     ckeditor5_imageResize:
+       allow_resize: true
+     ckeditor5_list:
+-      reversed: true
+-      startIndex: true
++      properties:
++        reversed: true
++        startIndex: true
++        styles: true
++      multiBlock: true
+     ckeditor5_sourceEditing:
+       allowed_tags: {  }
+ image_upload:
+diff --git a/modules/commerce_kickstart_shipping/commerce_kickstart_shipping.install b/modules/commerce_kickstart_shipping/commerce_kickstart_shipping.install
+--- a/modules/commerce_kickstart_shipping/commerce_kickstart_shipping.install
++++ b/modules/commerce_kickstart_shipping/commerce_kickstart_shipping.install
+@@ -16,10 +16,5 @@
+     $config->set('third_party_settings.commerce_checkout.checkout_flow', 'shipping');
+     $config->set('third_party_settings.commerce_shipping.shipment_type', 'default');
+     $config->save();
+-
+-    // @todo Duplicated from form submit https://www.drupal.org/node/3071627
+-    $configurable_field_manager = \Drupal::service('commerce.configurable_field_manager');
+-    $field_definition = commerce_shipping_build_shipment_field_definition('default');
+-    $configurable_field_manager->createField($field_definition);
+   }
+ }

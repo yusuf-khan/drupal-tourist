@@ -1,0 +1,13 @@
+uuid: e3c1cfe9-99b5-4049-9ad4-5717c5c2fc7b
+langcode: en
+status: true
+dependencies: {  }
+id: tour_package
+label: 'Tour Package'
+traits: {  }
+locked: false
+description: 'A bookable tour with one or more dated ticket variations.'
+variationTypes:
+  - tour_departure
+multipleVariations: true
+injectVariationFields: true

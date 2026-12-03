@@ -1,0 +1,20 @@
+uuid: cf9f56e5-fe73-4e20-9241-82ecd125af33
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 7WoLLLhl8OFdTzOV44Q5DNIBr0-iilYpE-JKlSRmvqA
+id: ddev_smtp
+label: 'ddev SMTP'
+plugin: smtp
+configuration:
+  user: ''
+  pass: ''
+  host: 127.0.0.1
+  port: 1025
+  query:
+    verify_peer: true
+    local_domain: ''
+    restart_threshold: null
+    restart_threshold_sleep: null
+    ping_threshold: null

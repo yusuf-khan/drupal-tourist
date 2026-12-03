@@ -1,0 +1,14 @@
+<article{{ attributes.addClass('travel-card') }}>
+  {% if product.field_tour_gallery.0 is defined %}
+    <div class="travel-card__image">{{ product.field_tour_gallery.0 }}</div>
+  {% endif %}
+  <div class="travel-card__body">
+    <div class="travel-card__meta">
+      {{ product.field_tour_destination }}
+      <span>{% trans %}1 day{% plural tour_days %}{{ tour_days }} days{% endtrans %}</span>
+    </div>
+    <h3><a class="travel-card__link" href="{{ product_url }}">{{ product_entity.label }}</a></h3>
+    {{ product.field_tour_summary }}
+    {% if tour_has_price %}<p class="travel-card__price">{{ 'From'|t }} <strong>{{ tour_price }}</strong></p>{% else %}{{ tour_price }}{% endif %}
+  </div>
+</article>

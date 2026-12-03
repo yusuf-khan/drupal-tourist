@@ -1,0 +1,9 @@
+uuid: a6598f65-aaca-4256-92fc-4bea533f4967
+langcode: en
+status: true
+dependencies: {  }
+name: 'Tour categories'
+vid: tour_category
+description: null
+weight: 0
+new_revision: false

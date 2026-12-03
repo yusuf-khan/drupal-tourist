@@ -1,0 +1,60 @@
+<?php
+
+/**
+ * @file
+ * Theme hooks for the tour storefront.
+ */
+
+use Drupal\brand_tours\Entity\TourDeparture;
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function brand_tours_theme(): array {
+  return [
+    'tour_home' => [
+      'variables' => ['destinations' => [], 'categories' => [], 'tours' => []],
+    ],
+    'tour_catalog' => [
+      'variables' => ['filters' => [], 'options' => [], 'tours' => [], 'pager' => NULL, 'total' => 0],
+    ],
+  ];
+}
+
+
+/**
+ * Implements hook_entity_bundle_info_alter().
+ */
+function brand_tours_entity_bundle_info_alter(array &$bundles): void {
+  if (isset($bundles['commerce_product_variation']['tour_departure'])) {
+    $bundles['commerce_product_variation']['tour_departure']['class'] = TourDeparture::class;
+  }
+}
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter() for the Commerce cart form.
+ */
+function brand_tours_form_commerce_order_item_add_to_cart_form_alter(array &$form, FormStateInterface $form_state): void {
+  $item = $form_state->getFormObject()->getEntity();
+  if ($item->bundle() !== 'tour_booking' || !isset($form['actions']['submit'])) {
+    return;
+  }
+
+  $form['actions']['buy_now'] = [
+    '#type' => 'submit',
+    '#name' => 'buy_now',
+    '#value' => t('Buy now'),
+    '#submit' => [...$form['actions']['submit']['#submit'], 'brand_tours_buy_now_redirect'],
+    '#attributes' => ['class' => ['button--primary']],
+  ];
+}
+
+/**
+ * Opens checkout for the cart populated by the normal Commerce submit.
+ */
+function brand_tours_buy_now_redirect(array &$form, FormStateInterface $form_state): void {
+  if ($cart_id = $form_state->get('cart_id')) {
+    $form_state->setRedirect('commerce_checkout.form', ['commerce_order' => $cart_id]);
+  }
+}

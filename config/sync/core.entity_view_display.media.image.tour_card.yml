@@ -1,0 +1,58 @@
+uuid: cd2f24c3-dae3-4a09-9570-0cc0aac156e2
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.tour_card
+    - field.field.media.image.field_media_image
+    - image.style.tour_card
+    - media.type.image
+  module:
+    - image
+    - user
+id: media.image.tour_card
+targetEntityType: media
+bundle: image
+mode: tour_card
+content:
+  created:
+    type: timestamp
+    label: hidden
+    settings:
+      date_format: medium
+      custom_date_format: ''
+      timezone: ''
+      tooltip:
+        date_format: long
+        custom_date_format: ''
+      time_diff:
+        enabled: false
+        future_format: '@interval hence'
+        past_format: '@interval ago'
+        granularity: 2
+        refresh: 60
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_media_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: tour_card
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  uid:
+    type: author
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  name: true
+  search_api_excerpt: true
+  thumbnail: true

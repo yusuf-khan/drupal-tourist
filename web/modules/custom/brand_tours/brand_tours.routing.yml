@@ -1,0 +1,7 @@
+brand_tours.catalog:
+  path: '/tours'
+  defaults:
+    _controller: '\Drupal\brand_tours\Controller\CatalogController::browse'
+    _title: 'Find a tour'
+  requirements:
+    _permission: 'view commerce_product'

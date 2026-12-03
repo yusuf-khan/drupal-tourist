@@ -1,0 +1,21 @@
+uuid: 0960bfdd-e1b7-4513-9642-4d5db2b7c8f6
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.tour_package
+    - field.storage.commerce_product.field_tour_metatags
+  module:
+    - metatag
+id: commerce_product.tour_package.field_tour_metatags
+field_name: field_tour_metatags
+entity_type: commerce_product
+bundle: tour_package
+label: 'Search and social metadata'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag

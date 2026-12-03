@@ -1,0 +1,15 @@
+uuid: 5c7af639-b7b5-4dfa-b10e-75979b95996b
+langcode: en
+status: true
+dependencies: {  }
+name: tour_card
+label: 'Tour card (600x450)'
+effects:
+  -
+    uuid: ''
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 600
+      height: 450
+      anchor: center-center

@@ -1,0 +1,22 @@
+uuid: 596ae6fb-3da6-437b-af2a-e69e42d53dda
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.tour_package
+    - field.storage.commerce_product.field_tour_what_to_carry
+  module:
+    - text
+id: commerce_product.tour_package.field_tour_what_to_carry
+field_name: field_tour_what_to_carry
+entity_type: commerce_product
+bundle: tour_package
+label: 'What to carry'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

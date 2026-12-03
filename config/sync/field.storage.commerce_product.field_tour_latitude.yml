@@ -1,0 +1,20 @@
+uuid: 2234dd89-2659-4ad2-bb79-6b138bf93e2b
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product.field_tour_latitude
+field_name: field_tour_latitude
+entity_type: commerce_product
+type: decimal
+settings:
+  precision: 9
+  scale: 6
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
